@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizza King - Order Delicious Food Online</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #e23e3e;
+      --secondary: #ff9f43;
+      --dark: #2d3436;
+      --light: #f5f6fa;
+      --success: #27ae60;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #fff8f0, #ffe8e8);
+      min-height: 100vh;
+      padding: 20px;
+      color: #333;
+      overflow-x: hidden;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    /* Header Styles */
+    header {
+      text-align: center;
+      padding: 30px 0;
+      position: relative;
+      animation: fadeInDown 1s ease;
+    }
+    
+    .header-content {
+      background: linear-gradient(to right, var(--primary), #ff6b6b);
+      padding: 40px;
+      border-radius: 20px;
+      color: white;
+      box-shadow: 0 10px 20px rgba(226, 62, 62, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .header-content::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+      transform: rotate(30deg);
+    }
+    
+    h1 {
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 2;
+      animation: pulse 2s infinite;
+    }
+    
+    .tagline {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      font-weight: 300;
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .food-icon {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      display: inline-block;
+      background: var(--secondary);
+      width: 80px;
+      height: 80px;
+      line-height: 80px;
+      border-radius: 50%;
+      color: white;
+      animation: bounce 2s infinite;
+    }
+    
+    /* Navigation */
+    .nav-container {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    
+    .nav-btn {
+      padding: 12px 25px;
+      background: white;
+      border-radius: 50px;
+      font-weight: bold;
+      color: var(--primary);
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border: 2px solid var(--primary);
+    }
+    
+    .nav-btn:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+    }
+    
+    /* Menu Styles */
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      padding: 40px 0;
+    }
+    
+    .item {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      position: relative;
+      animation: fadeInUp 0.8s ease;
+      animation-fill-mode: backwards;
+    }
+    
+    .item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+    
+    .item-image {
+      height: 220px;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .item-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .item:hover .item-image img {
+      transform: scale(1.1);
+    }
+    
+    .item-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--secondary);
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    
+    .item-content {
+      padding: 25px;
+    }
+    
+    .item h2 {
+      color: var(--primary);
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .item h2 i {
+      color: var(--secondary);
+    }
+    
+    .item p {
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 15px;
+      min-height: 70px;
+    }
+    
+    .price {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+    
+    .quantity-container {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      background: #f9f9f9;
+      border-radius: 30px;
+      padding: 8px 15px;
+      border: 1px solid #eee;
+    }
+    
+    .quantity-label {
+      margin-right: 10px;
+      font-weight: bold;
+      color: #555;
+    }
+    
+    .quantity-selector {
+      display: flex;
+      align-items: center;
+    }
+    
+    .quantity-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .quantity-btn:hover {
+      background: #d12e2e;
+      transform: scale(1.1);
+    }
+    
+    .quantity-input {
+      width: 50px;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      background: transparent;
+      margin: 0 5px;
+    }
+    
+    .btn {
+      display: inline-block;
+      background: linear-gradient(to right, var(--primary), #ff6b6b);
+      color: white;
+      padding: 14px 25px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(226, 62, 62, 0.3);
+    }
+    
+    .btn:hover {
+      background: linear-gradient(to right, #d12e2e, #e55a5a);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(226, 62, 62, 0.4);
+    }
+    
+    .btn i {
+      margin-right: 8px;
+    }
+    
+    /* Footer Styles */
+    footer {
+      text-align: center;
+      padding: 30px;
+      margin-top: 30px;
+      color: #666;
+      border-top: 1px solid #eee;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+    
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f9f9f9;
+      padding: 12px 25px;
+      border-radius: 50px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+    }
+    
+    .contact-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+    
+    .contact-item i {
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+    
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 25px;
+    }
+    
+    .social-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      font-size: 1.5rem;
+      transition: all 0.3s ease;
+    }
+    
+    .social-icon:hover {
+      transform: translateY(-5px) rotate(10deg);
+      background: var(--secondary);
+    }
+    
+    /* Animation */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.5rem;
+      }
+      
+      .tagline {
+        font-size: 1.1rem;
+      }
+      
+      .item h2 {
+        font-size: 1.5rem;
+      }
+      
+      .header-content {
+        padding: 30px 20px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 2rem;
+      }
+      
+      .food-icon {
+        width: 60px;
+        height: 60px;
+        line-height: 60px;
+        font-size: 1.5rem;
+      }
+    }
+    
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-content">
+        <div class="food-icon">
+          <i class="fas fa-pizza-slice"></i>
+        </div>
+        <h1>🍕 Welcome to Pizza King</h1>
+        <p class="tagline">Delicious food delivered to your doorstep in 45 minutes or less! Order now and get 5% off your first order.</p>
+        
+        <div class="nav-container">
+          <a href="#menu" class="nav-btn"><i class="fas fa-pizza-slice"></i> Our Menu</a>
+          <a href="#offers" class="nav-btn"><i class="fas fa-tag"></i> Special Offers</a>
+          <a href="#contact" class="nav-btn"><i class="fas fa-phone"></i> Contact Us</a>
+        </div>
+      </div>
+    </header>
+    
+
+    
+    <!-- Menu Section -->
+    <h2 id="menu" style="color: var(--primary); text-align: center; margin: 30px 0; font-size: 2.5rem;">Our Delicious Menu</h2>
+    
+    <div class="menu">
+      <!-- Special Pizza -->
+      <div class="item">
+        <div class="item-image">
+          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Special Pizza">
+          <div class="item-badge">Chef's Special</div>
+        </div>
+        <div class="item-content">
+          <h2><i class="fas fa-pizza-slice"></i> Pizza (Special)</h2>
+          <p>Our signature pizza with premium toppings: pepperoni, Chicken, bell peppers, olives, and extra cheese on a crispy crust.</p>
+          <div class="price">₹149</div>
+          
+          <div class="quantity-container">
+            <span class="quantity-label">Quantity:</span>
+            <div class="quantity-selector">
+              <button class="quantity-btn" onclick="decrement('special-pizza')">-</button>
+              <input type="number" id="special-pizza" class="quantity-input" value="1" min="1" max="10">
+              <button class="quantity-btn" onclick="increment('special-pizza')">+</button>
+            </div>
+          </div>
+          
+          <a class="btn" href="#" onclick="orderItem('Special Pizza', 149, 'special-pizza')">
+            <i class="fab fa-whatsapp"></i> Order via WhatsApp
+          </a>
+        </div>
+      </div>
+      
+      <!-- Regular Pizza -->
+      <div class="item">
+        <div class="item-image">
+          <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Regular Pizza">
+        </div>
+        <div class="item-content">
+          <h2><i class="fas fa-pizza-slice"></i> Pizza (Regular)</h2>
+          <p>Classic pizza with tomato sauce, mozzarella cheese, and your choice of two toppings. Perfect for a quick meal.</p>
+          <div class="price">₹99</div>
+          
+          <div class="quantity-container">
+            <span class="quantity-label">Quantity:</span>
+            <div class="quantity-selector">
+              <button class="quantity-btn" onclick="decrement('regular-pizza')">-</button>
+              <input type="number" id="regular-pizza" class="quantity-input" value="1" min="1" max="10">
+              <button class="quantity-btn" onclick="increment('regular-pizza')">+</button>
+            </div>
+          </div>
+          
+          <a class="btn" href="#" onclick="orderItem('Regular Pizza', 99, 'regular-pizza')">
+            <i class="fab fa-whatsapp"></i> Order via WhatsApp
+          </a>
+        </div>
+      </div>
+      
+      <!-- Egg Burger -->
+      <div class="item">
+        <div class="item-image">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Chicken Burger">
+          <div class="item-badge">Best Seller</div>
+        </div>
+        <div class="item-content">
+          <h2><i class="fas fa-hamburger"></i> Egg Burger (2 pcs)</h2>
+          <p>Juicy grilled Egg with fresh lettuce, tomato, onion, and our special sauce on a toasted bun.</p>
+          <div class="price">₹99</div>
+          
+          <div class="quantity-container">
+            <span class="quantity-label">Quantity:</span>
+            <div class="quantity-selector">
+              <button class="quantity-btn" onclick="decrement('chicken-burger')">-</button>
+              <input type="number" id="chicken-burger" class="quantity-input" value="1" min="1" max="10">
+              <button class="quantity-btn" onclick="increment('chicken-burger')">+</button>
+            </div>
+          </div>
+          
+          <a class="btn" href="#" onclick="orderItem('Chicken Burger', 99, 'chicken-burger')">
+            <i class="fab fa-whatsapp"></i> Order via WhatsApp
+          </a>
+        </div>
+      </div>
+      
+      <!-- Momos -->
+      <div class="item">
+        <div class="item-image">
+          <img src= "https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Momo">
+        </div>
+        <div class="item-content">
+          <h2><i class="fas fa-dumpling"></i> Momo (9 pcs)</h2>
+          <p>Steamed dumplings filled with seasoned vegetables. Served with spicy tomato chutney.</p>
+          <div class="price">₹99</div>
+          
+          <div class="quantity-container">
+            <span class="quantity-label">Quantity:</span>
+            <div class="quantity-selector">
+              <button class="quantity-btn" onclick="decrement('momo')">-</button>
+              <input type="number" id="momo" class="quantity-input" value="1" min="1" max="10">
+              <button class="quantity-btn" onclick="increment('momo')">+</button>
+            </div>
+          </div>
+          
+          <a class="btn" href="#" onclick="orderItem('Momo (9 pcs)', 99, 'momo')">
+            <i class="fab fa-whatsapp"></i> Order via WhatsApp
+          </a>
+        </div>
+      </div>
+      
+      <!-- Chicken Biryani -->
+      <div class="item">
+        <div class="item-image">
+          <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1188&q=80" alt="Chicken Biryani">
+          <div class="item-badge">New</div>
+        </div>
+        <div class="item-content">
+          <h2><i class="fas fa-utensils"></i> Chicken Biryani</h2>
+          <p>Fragrant basmati rice cooked with tender chicken pieces, aromatic spices, and herbs. Served with raita.</p>
+          <div class="price">₹149</div>
+          
+          <div class="quantity-container">
+            <span class="quantity-label">Quantity:</span>
+            <div class="quantity-selector">
+              <button class="quantity-btn" onclick="decrement('chicken-biryani')">-</button>
+              <input type="number" id="chicken-biryani" class="quantity-input" value="1" min="1" max="10">
+              <button class="quantity-btn" onclick="increment('chicken-biryani')">+</button>
+            </div>
+          </div>
+          
+          <a class="btn" href="#" onclick="orderItem('Chicken Biryani', 149, 'chicken-biryani')">
+            <i class="fab fa-whatsapp"></i> Order via WhatsApp
+          </a>
+        </div>
+      </div>
+      
+      <!-- French Fries -->
+      <div class="item">
+        <div class="item-image">
+          <img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="French Fries">
+        </div>
+        <div class="item-content">
+          <h2><i class="fas fa-utensils"></i> French Fries</h2>
+          <p>Crispy golden french fries seasoned with our special spices. Perfect side for burgers and sandwiches.</p>
+          <div class="price">₹99</div>
+          
+          <div class="quantity-container">
+            <span class="quantity-label">Quantity:</span>
+            <div class="quantity-selector">
+              <button class="quantity-btn" onclick="decrement('fries')">-</button>
+              <input type="number" id="fries" class="quantity-input" value="1" min="1" max="10">
+              <button class="quantity-btn" onclick="increment('fries')">+</button>
+            </div>
+          </div>
+          
+          <a class="btn" href="#" onclick="orderItem('French Fries', 99, 'fries')">
+            <i class="fab fa-whatsapp"></i> Order via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer id="contact">
+      <h2 style="color: var(--primary); margin-bottom: 20px;">Pizza King - Quality Food Since 2025</h2>
+      <p>We're committed to serving you the most delicious food with the freshest ingredients.</p>
+      
+      <div class="contact-info">
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <span>+91 8014626409</span>
+        </div>
+        <div class="contact-item">
+          <i class="fab fa-whatsapp"></i>
+          <span>Order via WhatsApp</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-clock"></i>
+          <span>Open: 10AM - 11PM</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>tripura, Paschim Nalchar</span>
+        </div>
+      </div>
+      
+      <div class="social-links">
+        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+      </div>
+      
+      <p style="margin-top: 30px;">© 2023 Pizza King. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Quantity adjustment functions
+    function increment(id) {
+      const input = document.getElementById(id);
+      let value = parseInt(input.value) || 1;
+      if(value < 10) {
+        input.value = value + 1;
+      }
+    }
+    
+    function decrement(id) {
+      const input = document.getElementById(id);
+      let value = parseInt(input.value) || 1;
+      if(value > 1) {
+        input.value = value - 1;
+      }
+    }
+    
+    // Order item function
+    function orderItem(itemName, price, quantityId) {
+      const quantity = document.getElementById(quantityId).value;
+      const totalPrice = price * quantity;
+      
+      const message = `I want to order ${quantity} ${itemName} for ₹${price} each. Total: ₹${totalPrice}`;
+      const encodedMessage = encodeURIComponent(message);
+      
+      window.open(`https://wa.me/918014626409?text=${encodedMessage}`, '_blank');
+      
+      // Show notification
+      showNotification(`Order placed for ${quantity} ${itemName}!`);
+    }
+    
+    // Show notification
+    function showNotification(message) {
+      const notification = document.createElement('div');
+      notification.style.position = 'fixed';
+      notification.style.bottom = '20px';
+      notification.style.right = '20px';
+      notification.style.backgroundColor = '#27ae60';
+      notification.style.color = 'white';
+      notification.style.padding = '15px 25px';
+      notification.style.borderRadius = '10px';
+      notification.style.boxShadow = '0 4px 8px rgba(0,0,0,0.2)';
+      notification.style.zIndex = '1000';
+      notification.textContent = message;
+      notification.style.opacity = '0';
+      notification.style.transition = 'opacity 0.3s';
+      
+      document.body.appendChild(notification);
+      
+      // Fade in
+      setTimeout(() => {
+        notification.style.opacity = '1';
+      }, 10);
+      
+      // Remove after 3 seconds
+      setTimeout(() => {
+        notification.style.opacity = '0';
+        setTimeout(() => {
+          document.body.removeChild(notification);
+        }, 300);
+      }, 3000);
+    }
+    
+    // Smooth scrolling for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          window.scrollTo({
+            top: target.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
